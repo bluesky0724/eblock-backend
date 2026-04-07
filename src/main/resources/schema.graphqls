@@ -1,0 +1,30 @@
+type Car {
+  id: ID!
+  color: Color!
+  makeName: String!
+  modelName: String!
+}
+
+enum Color {
+  BLACK
+  WHITE
+  RED
+  BLUE
+}
+
+type Query {
+  # returns a car with the specified ID
+  car(id: ID!): Car
+
+  # returns 'World'
+  hello: String
+}
+
+type Mutation {
+  # creates a new car and returns it
+  carCreate(
+    color: Color!
+    makeId: ID!
+    modelId: ID!
+  ): Car
+}
